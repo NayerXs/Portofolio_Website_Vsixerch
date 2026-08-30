@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizky Aji Setya Putra — Portfolio</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk, Syne, & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-heading {
+      font-family: 'Syne', sans-serif;
+    }
+    .font-subheading {
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    /* Section 1: Hero Background (Siluet Gunung Kabut Gelap) */
+    .bg-section-hero {
+      background: 
+        linear-gradient(to bottom, rgba(2, 6, 23, 0.65) 0%, rgba(2, 6, 23, 0.85) 70%, rgba(2, 6, 23, 1) 100%),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920&auto=format&fit=crop') center bottom / cover no-repeat;
+    }
+
+    /* Section 2: About Background (Pegunungan Malam Abstrak & Bintang) */
+    .bg-section-about {
+      background: 
+        linear-gradient(to bottom, rgba(2, 6, 23, 0.94), rgba(2, 6, 23, 0.92)),
+        url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1920&auto=format&fit=crop') center center / cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Section 3: Experience Background (Topografi Puncak Gelap) */
+    .bg-section-experience {
+      background: 
+        linear-gradient(to bottom, rgba(2, 6, 23, 0.94), rgba(2, 6, 23, 0.93)),
+        url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1920&auto=format&fit=crop') center center / cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Section 4: Gallery Background (Hutan Pinus Kabut Moody) */
+    .bg-section-gallery {
+      background: 
+        linear-gradient(to bottom, rgba(2, 6, 23, 0.93), rgba(2, 6, 23, 0.95)),
+        url('https://images.unsplash.com/photo-1511497584788-87676104235f?q=80&w=1920&auto=format&fit=crop') center center / cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Section 5: Certifications & Contact Background (Siluet Lembah Gelap) */
+    .bg-section-certs {
+      background: 
+        linear-gradient(to bottom, rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.98)),
+        url('https://images.unsplash.com/photo-1486870591958-9b9d0d1dda99?q=80&w=1920&auto=format&fit=crop') center top / cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* Kursor Berkedip untuk Efek Mengetik */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      margin-left: 4px;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Custom Scrollbar Modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #06b6d4;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-200 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-slate-950/70 backdrop-blur-md border-b border-slate-800/50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      
+      <!-- Slot Logo (Gambar / Icon + Teks) -->
+      <a href="#hero" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-bold font-mono text-base shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform duration-300">
+          <i class="fa-solid fa-code text-slate-950"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-base font-bold tracking-wider text-slate-100 uppercase font-heading group-hover:text-cyan-400 transition">
+            Vysixerch<span class="text-cyan-400">.</span>
+          </span>
+          <span class="text-[10px] font-mono text-slate-500 uppercase tracking-widest -mt-1">Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Menu Navigasi -->
+      <nav class="hidden sm:flex items-center space-x-8 text-xs font-medium uppercase tracking-widest text-slate-400">
+        <a href="#about" class="hover:text-cyan-400 transition">Tentang</a>
+        <a href="#experience" class="hover:text-cyan-400 transition">Pengalaman</a>
+        <a href="#gallery" class="hover:text-cyan-400 transition">Dokumentasi</a>
+        <a href="#certifications" class="hover:text-cyan-400 transition">Sertifikasi</a>
+        <a href="#contact" class="hover:text-cyan-400 transition">Kontak</a>
+      </nav>
+
+      <a href="https://www.linkedin.com/in/rizkyajisetyaputra/" target="_blank" class="px-4 py-2 text-xs uppercase tracking-widest font-semibold text-slate-200 border border-slate-700 rounded-lg hover:bg-white hover:text-slate-950 transition shadow-sm font-subheading">
+        LinkedIn
+      </a>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero Section (Mountain Sunset Fog) -->
+  <section id="hero" class="bg-section-hero min-h-screen flex items-center justify-center px-6 text-center pt-24 pb-12 relative">
+    <div class="max-w-3xl space-y-6 relative z-10">
+      
+      <!-- Live Status Badge -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-slate-700/60 bg-slate-900/70 backdrop-blur-md text-slate-300 text-xs tracking-wide font-subheading font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="w-2 h-2 rounded-full bg-emerald-400 -ml-4"></span>
+        <span>Undergraduate Biomedical Engineering • ITS</span>
+      </div>
+
+      <!-- Typewriter Heading -->
+      <div class="min-h-[140px] sm:min-h-[160px] flex items-center justify-center">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-tight font-heading">
+          <span id="typing-text" class="text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-cyan-200"></span><span class="typing-cursor bg-cyan-400 text-transparent">|</span>
+        </h1>
+      </div>
+
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto font-light leading-relaxed tracking-wide font-subheading">
+        Passionate about the intersection of technology, strategic communication, and project management.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="pt-6 flex flex-wrap justify-center gap-4">
+        <a href="#experience" class="px-8 py-3 text-xs uppercase tracking-widest font-semibold text-slate-950 bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-all duration-300 shadow-lg shadow-cyan-500/20 hover:scale-105 font-subheading">
+          Lihat Pengalaman
+        </a>
+        <a href="#gallery" class="px-8 py-3 text-xs uppercase tracking-widest font-semibold text-slate-300 border border-slate-700 rounded-lg bg-slate-900/60 hover:text-white hover:border-slate-500 hover:bg-slate-800/80 transition-all duration-300 backdrop-blur-sm font-subheading">
+          Galeri Visual
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: About Section (Dark Mountain Ridge BG) -->
+  <section id="about" class="bg-section-about py-28 px-6 border-t border-slate-800/80 relative">
+    <div class="max-w-4xl mx-auto space-y-8 relative z-10">
+      
+      <!-- Modern Styled Sub-Header (No Numbers) -->
+      <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs tracking-wider uppercase font-semibold font-subheading">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        <span>Profile & Background</span>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug font-heading tracking-tight">
+        Menghubungkan ketelitian rekayasa biomedis dengan kepemimpinan operasional dan komunikasi strategis.
+      </h2>
+      <div class="grid md:grid-cols-2 gap-8 text-sm text-slate-300 font-light leading-relaxed">
+        <p class="p-6 rounded-xl border border-slate-800/80 bg-slate-950/70 backdrop-blur-sm leading-relaxed">
+          Saya adalah mahasiswa Teknik Biomedik di Institut Teknologi Sepuluh Nopember (ITS). Memiliki ketertarikan kuat dalam pengembangan teknologi medis, integrasi sistem, analisis data, serta pemecahan masalah komputasional.
+        </p>
+        <p class="p-6 rounded-xl border border-slate-800/80 bg-slate-950/70 backdrop-blur-sm leading-relaxed">
+          Selain bidang teknis, saya aktif dalam manajemen organisasi, kepanitiaan berskala institusi, hubungan masyarakat (Public Relations), dan pelatihan kebahasaan untuk membangun kolaborasi tim yang adaptif dan berdampak.
+        </p>
+      </div>
+
+      <!-- Core Competencies -->
+      <div class="pt-4">
+        <div class="text-xs uppercase tracking-widest text-slate-400 font-semibold font-subheading mb-4">Core Competencies</div>
+        <div class="flex flex-wrap gap-2 text-xs font-subheading">
+          <span class="px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-950/80 backdrop-blur-sm text-slate-300 hover:border-cyan-500/50 transition">Engineering & Systems</span>
+          <span class="px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-950/80 backdrop-blur-sm text-slate-300 hover:border-cyan-500/50 transition">Analytical Skills</span>
+          <span class="px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-950/80 backdrop-blur-sm text-slate-300 hover:border-cyan-500/50 transition">Public Relations & Strategy</span>
+          <span class="px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-950/80 backdrop-blur-sm text-slate-300 hover:border-cyan-500/50 transition">C / C++ & Python</span>
+          <span class="px-3.5 py-2 rounded-lg border border-slate-800 bg-slate-950/80 backdrop-blur-sm text-slate-300 hover:border-cyan-500/50 transition">Team Leadership</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Experience Section (Dark Peaks BG) -->
+  <section id="experience" class="bg-section-experience py-28 px-6 border-t border-slate-800/80 relative">
+    <div class="max-w-4xl mx-auto space-y-10 relative z-10">
+      
+      <!-- Modern Styled Sub-Header (No Numbers) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs tracking-wider uppercase font-semibold font-subheading">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            <span>Career & Leadership Track</span>
+          </div>
+          <h2 class="text-3xl font-bold text-white tracking-tight font-heading">Pengalaman & Riset</h2>
+        </div>
+        <p class="text-xs text-slate-400 font-subheading"><i class="fa-solid fa-arrow-pointer text-cyan-400 mr-1"></i> Klik setiap kartu untuk detail & sertifikat</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Item 1: Abinara-1 -->
+        <div onclick="openModal('abinara')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-3 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition font-heading">Programmer Internship</h3>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition"></i>
+              </div>
+              <p class="text-xs font-subheading text-cyan-400 font-medium">Abinara-1 ITS Robotics Team</p>
+            </div>
+            <span class="text-xs font-subheading text-slate-400">Okt 2025 – Nov 2025</span>
+          </div>
+          <p class="text-sm text-slate-300 font-light leading-relaxed">
+            Terlibat dalam riset dan implementasi logika pemrograman untuk pengembangan sistem operasional tim robotika ITS.
+          </p>
+          <div class="flex items-center justify-between text-xs font-subheading text-slate-400 pt-1">
+            <span>Keahlian: Robotics Research • C++ • Engineering</span>
+            <span class="text-cyan-400/90 font-medium group-hover:underline">Lihat Detail →</span>
+          </div>
+        </div>
+
+        <!-- Item 2: Heroes Day Esports -->
+        <div onclick="openModal('hde')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-3 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition font-heading">Vice of Head Public Relation & Staff Management Athlete</h3>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition"></i>
+              </div>
+              <p class="text-xs font-subheading text-cyan-400 font-medium">Heroes Day Esports (ITS Esport Arena)</p>
+            </div>
+            <span class="text-xs font-subheading text-slate-400">Mar 2026 – Sekarang</span>
+          </div>
+          <p class="text-sm text-slate-300 font-light leading-relaxed">
+            Memimpin strategi komunikasi publik, kemitraan, serta koordinasi dan manajemen divisi atlet untuk penyelenggaraan event turnamen.
+          </p>
+          <div class="flex items-center justify-between text-xs font-subheading text-slate-400 pt-1">
+            <span>Keahlian: Strategic Communication • Athlete Management • Leadership</span>
+            <span class="text-cyan-400/90 font-medium group-hover:underline">Lihat Detail →</span>
+          </div>
+        </div>
+
+        <!-- Item 3: BEM FTEIC ITS -->
+        <div onclick="openModal('inclenation')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-3 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition font-heading">Staff Material & Method (Inclenation) & Medical Division</h3>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition"></i>
+              </div>
+              <p class="text-xs font-subheading text-cyan-400 font-medium">BEM FTEIC ITS</p>
+            </div>
+            <span class="text-xs font-subheading text-slate-400">Apr 2026 – Sekarang</span>
+          </div>
+          <p class="text-sm text-slate-300 font-light leading-relaxed">
+            Menyusun kurikulum materi pembinaan (mentor), alur instruksional, serta penanganan medis tanggap darurat event fakultas.
+          </p>
+          <div class="flex items-center justify-between text-xs font-subheading text-slate-400 pt-1">
+            <span>Keahlian: Mentoring • Curriculum Design • Emergency First Aid</span>
+            <span class="text-cyan-400/90 font-medium group-hover:underline">Lihat Detail →</span>
+          </div>
+        </div>
+
+        <!-- Item 4: Peta Scholar -->
+        <div onclick="openModal('petascholar')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-3 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition font-heading">Human Capital Associate (Batch #7)</h3>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition"></i>
+              </div>
+              <p class="text-xs font-subheading text-cyan-400 font-medium">Peta Scholar</p>
+            </div>
+            <span class="text-xs font-subheading text-slate-400">Des 2025 – Apr 2026</span>
+          </div>
+          <p class="text-sm text-slate-300 font-light leading-relaxed">
+            Mengelola operasional human resource, evaluasi kinerja anggota, dan fasilitas koordinasi internal program.
+          </p>
+          <div class="flex items-center justify-between text-xs font-subheading text-slate-400 pt-1">
+            <span>Keahlian: People Operations • Teamwork • Public Speaking</span>
+            <span class="text-cyan-400/90 font-medium group-hover:underline">Lihat Detail →</span>
+          </div>
+        </div>
+
+        <!-- Item 5: Forum Bandung & HMBM -->
+        <div onclick="openModal('forumbandung')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-3 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-lg font-bold text-white group-hover:text-cyan-300 transition font-heading">Operator Division & Public Relations</h3>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-500 group-hover:text-cyan-400 transition"></i>
+              </div>
+              <p class="text-xs font-subheading text-cyan-400 font-medium">HMBM ITS (BLAST) & Ini Lho ITS! Forum Bandung</p>
+            </div>
+            <span class="text-xs font-subheading text-slate-400">Nov 2025 – Jun 2026</span>
+          </div>
+          <p class="text-sm text-slate-300 font-light leading-relaxed">
+            Menangani kendali teknis operasional event serta sosialisasi terarah ke sekolah-sekolah di wilayah Jawa Barat.
+          </p>
+          <div class="flex items-center justify-between text-xs font-subheading text-slate-400 pt-1">
+            <span>Keahlian: Event Operations • PR Outreach • Media Strategy</span>
+            <span class="text-cyan-400/90 font-medium group-hover:underline">Lihat Detail →</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Documentation & Gallery (Dark Misty Woods BG) -->
+  <section id="gallery" class="bg-section-gallery py-28 px-6 border-t border-slate-800/80 relative">
+    <div class="max-w-6xl mx-auto space-y-10 relative z-10">
+      
+      <!-- Modern Styled Sub-Header (No Numbers) -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs tracking-wider uppercase font-semibold font-subheading">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            <span>Visual Archive & Activities</span>
+          </div>
+          <h2 class="text-3xl font-bold text-white tracking-tight font-heading">Dokumentasi Kegiatan</h2>
+        </div>
+        <p class="text-xs font-subheading text-slate-400 max-w-xs">
+          Klik pada gambar untuk memperbesar dan melihat deskripsi lengkap.
+        </p>
+      </div>
+
+      <!-- Bento Grid Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Item 1: INCLENATION -->
+        <div onclick="openModal('inclenation')" class="group cursor-pointer relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-300">
+          <div class="aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" 
+                 alt="Inclenation Mentor Team" 
+                 class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+          </div>
+          <div class="p-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-subheading">
+              <span class="text-cyan-400 font-semibold">BEM FTEIC ITS</span>
+              <span class="text-slate-400">2026</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Staff Material & Method — INCLENATION</h3>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-subheading">
+              Dokumentasi bersama tim Imperium Spanyol dalam perancangan materi instruksional dan pembinaan mentoring.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 2: Heroes Day Esports -->
+        <div onclick="openModal('hde')" class="group cursor-pointer relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-300">
+          <div class="aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=800&auto=format&fit=crop" 
+                 alt="Parade UKM HDE" 
+                 class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+          </div>
+          <div class="p-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-subheading">
+              <span class="text-cyan-400 font-semibold">Heroes Day Esports</span>
+              <span class="text-slate-400">2026</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Parade UKM & Manajemen Atlet</h3>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-subheading">
+              Dokumentasi keikutsertaan parade UKM HDE Kabinet Selaras dalam rangkaian acara GEREX 2026.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 3: Abinara-1 Robotics -->
+        <div onclick="openModal('abinara')" class="group cursor-pointer relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-300">
+          <div class="aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop" 
+                 alt="Abinara-1 Robotics" 
+                 class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+          </div>
+          <div class="p-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-subheading">
+              <span class="text-cyan-400 font-semibold">Robotics Team</span>
+              <span class="text-slate-400">2025</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Programmer Internship Abinara-1</h3>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-subheading">
+              Dokumentasi riset logika pemrograman, pengujian mikrokontroler, dan pembekalan bersama seluruh mentor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 4: Medical Team Elite X Pesraf -->
+        <div onclick="openModal('inclenation')" class="group cursor-pointer relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-300">
+          <div class="aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop" 
+                 alt="Medical Staff" 
+                 class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+          </div>
+          <div class="p-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-subheading">
+              <span class="text-cyan-400 font-semibold">Medical Division</span>
+              <span class="text-slate-400">2026</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">First Aid & Medical Bonding</h3>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-subheading">
+              Dokumentasi First Bonding anggota divisi medis serta kesiapsiagaan tim tanggap darurat event Elite X Pesraf.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 5: Peta Scholar Associate -->
+        <div onclick="openModal('petascholar')" class="group cursor-pointer relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-300">
+          <div class="aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop" 
+                 alt="Peta Scholar Meeting" 
+                 class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+          </div>
+          <div class="p-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-subheading">
+              <span class="text-cyan-400 font-semibold">Peta Scholar</span>
+              <span class="text-slate-400">2025</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Human Capital Batch #7</h3>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-subheading">
+              Koordinasi internal dan evaluasi operasional anggota Human Capital Associate Batch #7 Peta Scholar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Item 6: Forum Bandung & BLAST -->
+        <div onclick="openModal('forumbandung')" class="group cursor-pointer relative overflow-hidden rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm hover:border-cyan-500/50 transition-all duration-300">
+          <div class="aspect-video w-full overflow-hidden bg-slate-900">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop" 
+                 alt="Public Relations Team" 
+                 class="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100" />
+          </div>
+          <div class="p-5 space-y-2">
+            <div class="flex items-center justify-between text-xs font-subheading">
+              <span class="text-cyan-400 font-semibold">Public Relations & Tech</span>
+              <span class="text-slate-400">2026</span>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Ini Lho ITS! & Crew BLAST</h3>
+            <p class="text-xs text-slate-300 leading-relaxed font-light font-subheading">
+              Dokumentasi program relawan divisi Public Relations Forum Bandung dan tim operator acara HMBM ITS.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Certifications & Contact (Atmospheric Peaks BG) -->
+  <section id="certifications" class="bg-section-certs py-28 px-6 border-t border-slate-800/80 relative">
+    <div class="max-w-4xl mx-auto space-y-20 relative z-10">
+      
+      <!-- Certifications Content -->
+      <div class="space-y-10">
+        <!-- Modern Styled Sub-Header (No Numbers) -->
+        <div class="flex items-center justify-between">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs tracking-wider uppercase font-semibold font-subheading">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+              <span>Credentials & Honors</span>
+            </div>
+            <h2 class="text-3xl font-bold text-white tracking-tight font-heading">Lisensi & Sertifikasi</h2>
+          </div>
+          <p class="text-xs text-slate-400 font-subheading"><i class="fa-solid fa-arrow-pointer text-cyan-400 mr-1"></i> Klik untuk verifikasi lisensi</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-6">
+          <!-- Dicoding Logic -->
+          <div onclick="openModal('cert_logic')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-2 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+            <div class="flex justify-between items-start">
+              <div class="text-xs font-subheading text-slate-400 font-medium">Dicoding Indonesia</div>
+              <i class="fa-solid fa-certificate text-cyan-400 text-sm group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Basic Logic Programming</h3>
+            <p class="text-xs text-slate-400 font-mono">ID: RVZKO5VWMPD5 • Exp: Jul 2026</p>
+            <div class="text-xs text-slate-400 pt-2 border-t border-slate-800/80 flex justify-between items-center font-subheading">
+              <span>Fokus: Algoritma & Logika Pemrograman</span>
+              <span class="text-cyan-400/90 font-medium">Lihat →</span>
+            </div>
+          </div>
+
+          <!-- Dicoding Data -->
+          <div onclick="openModal('cert_data')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-2 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+            <div class="flex justify-between items-start">
+              <div class="text-xs font-subheading text-slate-400 font-medium">Dicoding Indonesia</div>
+              <i class="fa-solid fa-certificate text-cyan-400 text-sm group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Basic Visualization Data for Beginners</h3>
+            <p class="text-xs text-slate-400 font-mono">ID: QLZQ9EZDQZ5D • Exp: Jul 2026</p>
+            <div class="text-xs text-slate-400 pt-2 border-t border-slate-800/80 flex justify-between items-center font-subheading">
+              <span>Fokus: Visualisasi Data & Python Processing</span>
+              <span class="text-cyan-400/90 font-medium">Lihat →</span>
+            </div>
+          </div>
+
+          <!-- Telkom Digihack -->
+          <div onclick="openModal('cert_digihack')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-2 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+            <div class="flex justify-between items-start">
+              <div class="text-xs font-subheading text-slate-400 font-medium">Telkom Indonesia</div>
+              <i class="fa-solid fa-award text-cyan-400 text-sm group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Digihack 2025: AI for Good</h3>
+            <p class="text-xs text-slate-400 font-mono">Certificate of Appreciation</p>
+            <div class="text-xs text-slate-400 pt-2 border-t border-slate-800/80 flex justify-between items-center font-subheading">
+              <span>Fokus: AI Innovation & UX Training</span>
+              <span class="text-cyan-400/90 font-medium">Lihat →</span>
+            </div>
+          </div>
+
+          <!-- freeCodeCamp -->
+          <div onclick="openModal('cert_fcc')" class="group cursor-pointer p-6 rounded-xl border border-slate-800/80 bg-slate-950/75 backdrop-blur-sm space-y-2 hover:border-cyan-500/50 hover:bg-slate-900/60 transition-all duration-300 hover:-translate-y-0.5">
+            <div class="flex justify-between items-start">
+              <div class="text-xs font-subheading text-slate-400 font-medium">freeCodeCamp</div>
+              <i class="fa-solid fa-graduation-cap text-cyan-400 text-sm group-hover:scale-110 transition"></i>
+            </div>
+            <h3 class="text-base font-bold text-white group-hover:text-cyan-300 transition font-heading">Computer Programming Course</h3>
+            <p class="text-xs text-slate-400 font-mono">Grade: B • Apr 2023 - Sep 2024</p>
+            <div class="text-xs text-slate-400 pt-2 border-t border-slate-800/80 flex justify-between items-center font-subheading">
+              <span>Fokus: Dasar Pemrograman & Problem Solving</span>
+              <span class="text-cyan-400/90 font-medium">Lihat →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section Inside -->
+      <div id="contact" class="pt-16 border-t border-slate-800/80 text-center space-y-6">
+        <!-- Modern Styled Sub-Header (No Numbers) -->
+        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-md border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs tracking-wider uppercase font-semibold font-subheading">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+          <span>Get In Touch</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white font-heading tracking-tight">Mari Terhubung</h2>
+        <p class="text-sm text-slate-300 font-light leading-relaxed max-w-xl mx-auto font-subheading">
+          Terbuka untuk diskusi proyek teknologi medis, kolaborasi robotika, maupun program organisasi.
+        </p>
+        <div class="pt-4 flex flex-wrap justify-center gap-4">
+          <a href="https://www.linkedin.com/in/rizkyajisetyaputra/" target="_blank" class="px-6 py-2.5 text-xs uppercase tracking-widest font-semibold text-slate-200 border border-slate-600 rounded-lg hover:bg-white hover:text-slate-950 transition-all duration-300 font-subheading">
+            Kunjungi LinkedIn
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-slate-900 text-center text-xs text-slate-500 font-subheading bg-slate-950">
+    &copy; 2026 Rizky Aji Setya Putra. Institut Teknologi Sepuluh Nopember.
+  </footer>
+
+  <!-- ==================== MODAL POPUP COMPONENT ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col transform transition-all">
+      
+      <!-- Modal Header -->
+      <div class="p-6 border-b border-slate-800 flex items-center justify-between bg-slate-950/40">
+        <div>
+          <span id="modalCategory" class="text-xs font-subheading text-cyan-400 uppercase tracking-widest font-semibold">Detail Informasi</span>
+          <h3 id="modalTitle" class="text-xl font-bold text-white font-heading mt-1">Judul Kegiatan</h3>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white p-2 rounded-lg bg-slate-800/60 hover:bg-slate-800 transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-6 overflow-y-auto custom-scroll space-y-6 text-sm text-slate-300 font-light">
+        <div id="modalMediaContainer" class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+          <img id="modalImage" src="" alt="Dokumentasi" class="w-full h-auto max-h-72 object-cover object-center" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-lg bg-slate-950/60 border border-slate-800/80 text-xs font-subheading">
+          <div><span class="text-slate-400">Penyelenggara / Instansi:</span> <span id="modalOrg" class="text-slate-200 font-medium">ITS</span></div>
+          <div><span class="text-slate-400">Periode:</span> <span id="modalPeriod" class="text-cyan-400 font-medium">2026</span></div>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-subheading uppercase tracking-widest text-slate-400 font-bold">Deskripsi & Peran:</h4>
+          <p id="modalDescription" class="text-slate-300 leading-relaxed font-light">
+            Penjelasan detail akan muncul di sini...
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-subheading uppercase tracking-widest text-slate-400 font-bold">Kompetensi & Capaian:</h4>
+          <div id="modalSkills" class="flex flex-wrap gap-2 text-xs font-subheading">
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 border-t border-slate-800 bg-slate-950/40 flex justify-end gap-3">
+        <button onclick="closeModal()" class="px-5 py-2 text-xs uppercase tracking-widest font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg transition font-subheading">
+          Tutup
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: TYPING EFFECT & MODAL ==================== -->
+  <script>
+    /* TYPING EFFECT CONFIGURATION */
+    const phrases = [
+      "Hello, I'm Rizky Aji Setya Putra.",
+      "Undergraduate Biomedical Engineering Student.",
+      "Technology & Strategic Communication Enthusiast.",
+      "Developer & Robotics Programmer."
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById("typing-text");
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+      
+      if (isDeleting) {
+        typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let typingSpeed = isDeleting ? 40 : 80;
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        typingSpeed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typingSpeed = 400;
+      }
+
+      setTimeout(typeEffect, typingSpeed);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(typeEffect, 500);
+    });
+
+    /* MODAL DATA & FUNCTIONS */
+    const dataDetails = {
+      abinara: {
+        category: "Riset & Robotika",
+        title: "Programmer Internship — Abinara-1 Robotics Team",
+        org: "Institut Teknologi Sepuluh Nopember (ITS)",
+        period: "Okt 2025 – Nov 2025",
+        image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop",
+        desc: "Mengikuti proses seleksi dan magang riset divisi pemrograman tim robotika Abinara-1 ITS. Bertanggung jawab mempelajari serta mengimplementasikan arsitektur kode C++ untuk algoritma pergerakan dan kendali sistem robotika kompetisi.",
+        skills: ["C++ Programming", "Algorithm Design", "Robotics Research", "Hardware Interfacing", "Team Collaboration"]
+      },
+      hde: {
+        category: "Manajemen & Komunikasi Strategis",
+        title: "Vice Head of PR & Staff Athlete Management",
+        org: "Heroes Day Esports (ITS Esport Arena)",
+        period: "Mar 2026 – Sekarang",
+        image: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=800&auto=format&fit=crop",
+        desc: "Bertindak sebagai wakil kepala hubungan masyarakat yang mengorkestrasi kemitraan, publikasi media, dan komunikasi eksternal. Sekaligus bertugas dalam manajemen atlet esports untuk memonitor jadwal latihan, administrasi, dan koordinasi kontingen kejuaraan.",
+        skills: ["Public Relations", "Athlete Management", "Strategic Communication", "Event Organizing", "Leadership"]
+      },
+      inclenation: {
+        category: "Kepanitiaan & Organisasi",
+        title: "Staff of Material & Method Division (Inclenation 2026)",
+        org: "BEM FTEIC ITS",
+        period: "Mei 2026 – Agt 2026",
+        image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop",
+        desc: "Bertindak sebagai mentor dan staf materi di tim Imperium Spanyol. Bertanggung jawab merancang kurikulum pembinaan, menyusun silabus materi kaderisasi mahasiswa baru fakultas, serta mengawasi perkembangan adaptasi akademik peserta.",
+        skills: ["Mentoring", "Curriculum Development", "Instructional Design", "Team Management", "Public Speaking"]
+      },
+      petascholar: {
+        category: "Human Resource & Operasional",
+        title: "Human Capital Associate Batch #7",
+        org: "Peta Scholar",
+        period: "Des 2025 – Apr 2026",
+        image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
+        desc: "Mengelola administrasi sumber daya manusia, penilaian kinerja associate lintas divisi, memfasilitasi rapat koordinasi virtual, dan mendukung terlaksananya program pengembangan kapasitas kepemimpinan penerima beasiswa.",
+        skills: ["Human Capital", "People Analytics", "Performance Tracking", "Virtual Facilitation", "HR Operations"]
+      },
+      forumbandung: {
+        category: "Public Relations & Event Operations",
+        title: "Staff PR Ini Lho ITS! & Operator BLAST 2026",
+        org: "Forum Bandung ITS & HMBM ITS",
+        period: "Nov 2025 – Jun 2026",
+        image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=800&auto=format&fit=crop",
+        desc: "Menjalankan sosialisasi institusi ITS secara luring ke SMA/SMK se-wilayah Bandung dan Jawa Barat. Pada kegiatan BLAST (Himpunan Mahasiswa Teknik Biomedik), bertanggung jawab atas operasional teknis acara dan kelancaran alur produksi acara.",
+        skills: ["PR Outreach", "Public Speaking", "Event Technical Operations", "Logistics & Broadcasting", "Social Campaign"]
+      },
+      cert_logic: {
+        category: "Sertifikasi Kompetensi",
+        title: "Basic Logic Programming Course",
+        org: "Dicoding Indonesia",
+        period: "Jul 2023 – Jul 2026 (ID: RVZKO5VWMPD5)",
+        image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop",
+        desc: "Sertifikasi resmi penguasaan fondasi logika komputasi, alur sekuensial percabangan, perulangan, array, dan pemecahan masalah algoritma dasar menggunakan bahasa C.",
+        skills: ["C Language", "Computational Logic", "Algorithm Optimization", "Problem Solving"]
+      },
+      cert_data: {
+        category: "Sertifikasi Kompetensi",
+        title: "Basic Data Visualization for Beginners",
+        org: "Dicoding Indonesia",
+        period: "Jul 2023 – Jul 2026 (ID: QLZQ9EZDQZ5D)",
+        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+        desc: "Sertifikasi analisis dan pemrosesan data visual. Mencakup eksplorasi data, pembuatan grafik analitik informatif, serta visualisasi data statistik dasar menggunakan Python.",
+        skills: ["Python", "Data Visualization", "Exploratory Data Analysis", "Statistical Charting"]
+      },
+      cert_digihack: {
+        category: "Kompetisi & Penghargaan Inovasi",
+        title: "Digihack 2025: AI for Good Competition",
+        org: "Digistar Club by Telkom Indonesia",
+        period: "Agt 2025 – Okt 2025",
+        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop",
+        desc: "Penghargaan atas partisipasi dalam kompetisi inovasi digital berbasis Artificial Intelligence (AI) untuk dampak sosial serta penyelesaian program pelatihan UI/UX-traordinary.",
+        skills: ["Artificial Intelligence", "UX Research", "Innovation Pitching", "Product Design Thinking"]
+      },
+      cert_fcc: {
+        category: "Sertifikasi Pendidikan Komputasi",
+        title: "Computer Programming Certification",
+        org: "freeCodeCamp",
+        period: "Apr 2023 – Sep 2024",
+        image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800&auto=format&fit=crop",
+        desc: "Penyelesaian kurikulum komputasi yang mencakup pemrograman berbasis teks, manipulasi data dasar, struktur algoritma modular, dan konsep rekayasa perangkat lunak.",
+        skills: ["Algorithms", "Data Structures", "Software Engineering Fundamentals", "Python/C Foundations"]
+      }
+    };
+
+    function openModal(key) {
+      const data = dataDetails[key];
+      if (!data) return;
+
+      document.getElementById('modalCategory').innerText = data.category;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalOrg').innerText = data.org;
+      document.getElementById('modalPeriod').innerText = data.period;
+      document.getElementById('modalImage').src = data.image;
+      document.getElementById('modalDescription').innerText = data.desc;
+
+      const skillsContainer = document.getElementById('modalSkills');
+      skillsContainer.innerHTML = '';
+      data.skills.forEach(skill => {
+        const badge = document.createElement('span');
+        badge.className = 'px-3 py-1 rounded bg-slate-950 border border-slate-800 text-cyan-400 font-subheading';
+        badge.innerText = skill;
+        skillsContainer.appendChild(badge);
+      });
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('detailModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    };
+
+    window.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>
